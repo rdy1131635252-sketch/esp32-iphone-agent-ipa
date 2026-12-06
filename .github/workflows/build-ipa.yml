@@ -1,0 +1,98 @@
+name: Build Unsigned iOS IPA
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_name:
+        description: "App display name on iPhone Home Screen"
+        required: false
+        default: "ESP32 Agent"
+      bundle_id:
+        description: "Custom Bundle ID"
+        required: false
+        default: "com.yuan.esp32agent"
+      preset_base_url:
+        description: "Optional default OpenAI-compatible Base URL (no API key!)"
+        required: false
+        default: "https://ark.cn-beijing.volces.com/api/v3"
+      preset_model:
+        description: "Optional default model name"
+        required: false
+        default: "doubao-seed-2-1-lite-260915"
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-ipa:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Generate Local.xcconfig (unsigned, no paid entitlements, zero telemetry)
+        env:
+          APP_NAME: ${{ github.event.inputs.app_name || 'ESP32 Agent' }}
+          BUNDLE_ID: ${{ github.event.inputs.bundle_id || 'com.yuan.esp32agent' }}
+          BASE_URL: ${{ github.event.inputs.preset_base_url || 'https://ark.cn-beijing.volces.com/api/v3' }}
+          MODEL: ${{ github.event.inputs.preset_model || 'doubao-seed-2-1-lite-260915' }}
+        run: |
+          ESCAPED_URL="${BASE_URL/\/\//\/\$()\/}"
+          cat > ios/Config/Local.xcconfig <<EOF
+          IA_APP_NAME = ${APP_NAME}
+          IA_BUNDLE_ID = ${BUNDLE_ID}
+          IA_ENTITLEMENTS =
+          IA_WIDGET_ENTITLEMENTS =
+          IA_POSTHOG_KEY =
+          IA_STORE_BUILD = NO
+          IA_PRESET_BASE_URL = ${ESCAPED_URL}
+          IA_PRESET_MODEL = ${MODEL}
+          IA_PRESET_KEY =
+          EOF
+          cat ios/Config/Local.xcconfig
+
+      - name: Build unsigned Release app for iOS device
+        working-directory: ios
+        run: |
+          xcodebuild build \
+            -project IPhoneAgent.xcodeproj \
+            -scheme IPhoneAgent \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES
+
+      - name: Package full & no-extension unsigned IPAs
+        working-directory: ios
+        run: |
+          APP_PATH="build/Build/Products/Release-iphoneos/IPhoneAgent.app"
+          test -d "$APP_PATH"
+          mkdir -p dist
+
+          # 1. Full IPA (includes Live Activity widget extension)
+          rm -rf Payload
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          zip -qry dist/ESP32Agent-full-unsigned.ipa Payload
+
+          # 2. Lite IPA without PlugIns (best compatibility for free Apple ID / 爱思助手 / Sideloadly)
+          rm -rf Payload/IPhoneAgent.app/PlugIns
+          zip -qry dist/ESP32Agent-no-ext-unsigned.ipa Payload
+
+          ls -lh dist/
+
+      - name: Upload IPA artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ESP32Agent-iOS-IPA
+          path: ios/dist/*.ipa
+          retention-days: 30
