@@ -23,7 +23,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-ipa:
@@ -96,3 +96,11 @@ jobs:
           name: ESP32Agent-iOS-IPA
           path: ios/dist/*.ipa
           retention-days: 30
+
+      - name: Publish IPAs as a GitHub Release (public download, no login)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="build-${{ github.run_number }}"
+          gh release create "$TAG" ios/dist/*.ipa --repo "${{ github.repository }}" \
+            --title "ESP32 Agent build ${{ github.run_number }} (${GITHUB_SHA::7})" --notes "Unsigned IPA. Sign and install with Impactor / Sideloadly."
