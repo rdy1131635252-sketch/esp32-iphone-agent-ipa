@@ -50,6 +50,9 @@ extension AppModel {
             guard go else { return voice.cancel() }
             guard let text = voice.take() else { return board.commands.sendVoice(.failed("none")) }
             Task { await runSpoken(text) }
+        case .task(let text):
+            DebugLog.write("relay: task from the board: \(text.prefix(60))")
+            Task { await runSpoken(text) }
         }
     }
 

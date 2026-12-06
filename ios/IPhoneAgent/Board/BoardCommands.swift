@@ -429,9 +429,11 @@ enum StopWatchUI {
     }()
 
     /// voice: yellow (true, run the heard text) or blue (false, drop it) after the board showed it (BoardVoice).
-    enum Action: Equatable { case command(AgentCommand), home, run(UUID), voice(Bool) }
+    /// task: a task in words from a board on the LAN (YuanAgent relay: another board's voice assistant).
+    enum Action: Equatable { case command(AgentCommand), home, run(UUID), voice(Bool), task(String) }
 
-    static func enabled(_ status: BoardStatus?) -> Bool { status?.board == "stopwatch" && status?.ui == 1 }
+    /// A StopWatch, or any board that says it takes `ui` lines (YuanAgent relay firmware).
+    static func enabled(_ status: BoardStatus?) -> Bool { status?.ui == 1 }
 
     /// The keys the firmware reads: mood, phase, step, limit, text, done / total, finished, standby picks, the
     /// local time "HH:mm" (the board has no clock), where the eyes look (x, y; left out at 0) and v 1: this app takes
@@ -569,6 +571,10 @@ enum StopWatchUI {
         case "run":
             guard parts.count > 1, let i = Int(parts[1]), picks.indices.contains(i) else { return nil }
             return .run(picks[i])
+        case "task":
+            guard parts.count > 1 else { return nil }
+            let words = parts[1].trimmingCharacters(in: .whitespaces)
+            return words.isEmpty ? nil : .task(String(words.prefix(500)))
         default: return nil
         }
     }
