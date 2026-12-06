@@ -125,6 +125,7 @@
 		4A2BFED999CA010867968893 /* H264Decoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607F9EBBC39E74507B73F751 /* H264Decoder.swift */; };
 		4C33F19F733F62B5A131BE9E /* TouchCalibration.swift in Sources */ = {isa = PBXBuildFile; fileRef = C70A2F48B5948F180DF1450C /* TouchCalibration.swift */; };
 		4C9AF1D3470474D2AB745D00 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E74E2758C4170812147466F /* SettingsView.swift */; };
+		A1B2C3D4E5F60718293A4B5C /* YuanYuanSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6E5D4C3B2A1908172635445 /* YuanYuanSettingsView.swift */; };
 		4CA70811574C401EB0012355 /* Notifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05DA6345A40715C8BD2AED6C /* Notifier.swift */; };
 		4D184FEE554A5EBA97B338A4 /* AppOpener.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9486046079B57F9BC9084F8D /* AppOpener.swift */; };
 		4D2CC3505EE787FD08A06FB2 /* ChatContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E2922DB7E8B844E6C11E8D1 /* ChatContext.swift */; };
@@ -538,6 +539,7 @@
 		3B94481DB51BD93A2900698F /* ModelSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelSettingsView.swift; sourceTree = "<group>"; };
 		3DBF5B781A13C48858EB94B4 /* JevTypeSafe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JevTypeSafe.swift; sourceTree = "<group>"; };
 		3E74E2758C4170812147466F /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		F6E5D4C3B2A1908172635445 /* YuanYuanSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YuanYuanSettingsView.swift; sourceTree = "<group>"; };
 		3EC8ECB7FF0B63991E8AEFFB /* AgentSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentSnapshot.swift; sourceTree = "<group>"; };
 		3F79752565BC836B68DC6693 /* LocalNetworkPermission.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalNetworkPermission.swift; sourceTree = "<group>"; };
 		406D13832E556B804F6F3887 /* HomeParts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeParts.swift; sourceTree = "<group>"; };
@@ -1192,6 +1194,7 @@
 				987C1E28FD7756E03C976FD4 /* SendIntentView.swift */,
 				C7F1E5000000000000000015 /* MailComposer.swift */,
 				3E74E2758C4170812147466F /* SettingsView.swift */,
+				F6E5D4C3B2A1908172635445 /* YuanYuanSettingsView.swift */,
 				96BDA430E0C54DC956DE9366 /* StatusChips.swift */,
 				2418164D156C7D2934CA5312 /* Theme.swift */,
 				D6A82DAF482C7BCF931B13AD /* CallSetupSheet.swift */,
@@ -1962,6 +1965,7 @@
 				E86B4A3177FC9F0A5D846C2F /* Settings.swift in Sources */,
 				3055C34496B3D24F2DEEAD81 /* SettingsBackup.swift in Sources */,
 				4C9AF1D3470474D2AB745D00 /* SettingsView.swift in Sources */,
+				A1B2C3D4E5F60718293A4B5C /* YuanYuanSettingsView.swift in Sources */,
 				F78F625776B38FF9714373AF /* SiriToolIntents.swift in Sources */,
 				5235C00D6F94D4A3CC05E949 /* SpeechEngine.swift in Sources */,
 				B0A2D5C0FFEE000000000002 /* BoardVoice.swift in Sources */,

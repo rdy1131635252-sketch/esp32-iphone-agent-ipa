@@ -6,6 +6,7 @@ struct SettingsView: View {
     @ObservedObject var app: AppModel
     @ObservedObject var settings: Settings
     @ObservedObject var board: BoardLink
+    @ObservedObject private var yuanyuan = YuanYuanLink.shared
     @AppStorage(AskMode.key) private var askMode = AskMode.current
     @AppStorage(Pointer.gentleHomeKey) private var gentleHome = true
     @AppStorage("blurScreens") private var blurScreens = true
@@ -21,6 +22,10 @@ struct SettingsView: View {
                     NavigationLink { BoardSettingsView(app: app, board: board) } label: {
                         row("Board", "cable.connector", .blue,
                             value: board.connected ? "\(board.name) · \(Firmware.version(of: board.status))" : String(localized: "Not connected"))
+                    }
+                    NavigationLink { YuanYuanSettingsView(app: app, link: yuanyuan) } label: {
+                        row("沅沅语音板", "waveform.circle.fill", .orange,
+                            value: yuanyuan.connected ? (yuanyuan.wifiConnected ? yuanyuan.ssid : "蓝牙已连") : "未连接")
                     }
                     NavigationLink { HealthCheckView(check: app.healthCheck) } label: {
                         SettingsLabel(title: "Check Up", symbol: "stethoscope", color: .teal)

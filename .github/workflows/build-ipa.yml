@@ -6,7 +6,7 @@ on:
       app_name:
         description: "App display name on iPhone Home Screen"
         required: false
-        default: "ESP32 Agent"
+        default: "Deyao"
       bundle_id:
         description: "Custom Bundle ID"
         required: false
@@ -38,12 +38,12 @@ jobs:
 
       - name: Generate Local.xcconfig (unsigned, no paid entitlements, zero telemetry)
         env:
-          APP_NAME: ${{ github.event.inputs.app_name || 'ESP32 Agent' }}
+          APP_NAME: ${{ github.event.inputs.app_name || 'Deyao' }}
           BUNDLE_ID: ${{ github.event.inputs.bundle_id || 'com.yuan.esp32agent' }}
           BASE_URL: ${{ github.event.inputs.preset_base_url || 'https://ark.cn-beijing.volces.com/api/v3' }}
           MODEL: ${{ github.event.inputs.preset_model || 'doubao-seed-2-1-lite-260915' }}
         run: |
-          ESCAPED_URL="${BASE_URL/\/\//\/\$()\/}"
+          ESCAPED_URL=$(python3 -c 'import os; print(os.environ["BASE_URL"].replace("//", "/$()/"))')
           cat > ios/Config/Local.xcconfig <<EOF
           IA_APP_NAME = ${APP_NAME}
           IA_BUNDLE_ID = ${BUNDLE_ID}
